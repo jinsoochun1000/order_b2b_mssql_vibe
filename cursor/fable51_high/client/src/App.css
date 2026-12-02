@@ -1,0 +1,96 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  font-size: 14px;
+  color: #222;
+  background: #f4f6f9;
+}
+a { color: #1f6feb; text-decoration: none; }
+h1, h2, h3 { margin: 0 0 12px; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* 상단바 */
+.topbar {
+  display: flex; align-items: center; gap: 24px;
+  background: #fff; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.brand { font-size: 18px; font-weight: 700; color: #222; }
+.topbar nav { display: flex; gap: 16px; flex: 1; }
+.userbox { display: flex; align-items: center; gap: 12px; color: #555; }
+
+.page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+/* 카드 */
+.card {
+  background: #fff; border-radius: 8px; padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+/* 테이블 */
+.table { width: 100%; border-collapse: collapse; background: #fff; }
+.table th, .table td { padding: 8px 10px; border-bottom: 1px solid #e6e8eb; text-align: left; }
+.table th { background: #f8f9fb; font-weight: 600; color: #444; }
+.table .num { text-align: right; }
+.table.inner { margin: 4px 0; }
+.table.inner th { background: #eef2f7; }
+.row-cancelled td { color: #999; }
+.row-selected td { background: #f0f7ff; }
+.detail-row > td { background: #fafbfc; padding: 8px 24px; }
+.actions { white-space: nowrap; text-align: right; }
+.actions .btn { margin-left: 6px; }
+
+/* 상태 배지 */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge.ordered { background: #e3f2e6; color: #1e7b34; }
+.badge.cancelled { background: #f1f1f1; color: #777; }
+
+/* 버튼 */
+.btn {
+  display: inline-block; padding: 7px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid #cfd4da; background: #fff; color: #222; font-size: 14px;
+}
+.btn:hover { background: #f3f4f6; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+.btn-primary:hover { background: #1a5fd0; }
+.btn-danger { color: #c62828; border-color: #e0a0a0; }
+.btn-block { width: 100%; margin-top: 12px; }
+.link { background: none; border: 0; padding: 0; color: #1f6feb; cursor: pointer; font-size: inherit; }
+
+/* 입력 */
+label { display: block; margin-bottom: 12px; color: #444; }
+input, textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px; font-size: 14px;
+  border: 1px solid #cfd4da; border-radius: 6px;
+}
+input.qty { width: 80px; margin: 0; text-align: right; display: inline-block; }
+
+/* 주문 폼 */
+.form-grid { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+.summary .lines { list-style: none; padding: 0; margin: 0 0 12px; }
+.summary .lines li {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 8px;
+  padding: 8px 0; border-bottom: 1px solid #eee;
+}
+.summary .lines .nm { grid-column: 1 / -1; font-weight: 600; }
+.summary .lines .calc { color: #555; }
+.totals { border-top: 2px solid #ddd; padding: 10px 0; margin-bottom: 12px; }
+.totals div { display: flex; justify-content: space-between; padding: 4px 0; }
+
+/* 로그인 */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.login-card { width: 360px; }
+.login-card h1 { font-size: 20px; text-align: center; margin-bottom: 20px; }
+.login-card .btn { width: 100%; margin-top: 8px; }
+
+.error { color: #c62828; background: #fdecea; padding: 8px 12px; border-radius: 6px; }
+.hint { color: #888; font-size: 12px; text-align: center; margin-top: 12px; }
+.empty { color: #888; padding: 16px 0; }
+
+@media (max-width: 800px) {
+  .form-grid { grid-template-columns: 1fr; }
+}

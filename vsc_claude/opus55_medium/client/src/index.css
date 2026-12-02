@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Malgun Gothic', sans-serif; font-size: 14px; color: #222; background: #f5f6f8; }
+
+header { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: #2d3e50; color: #fff; }
+header nav { display: flex; gap: 16px; flex: 1; }
+header a { color: #cfd8e3; text-decoration: none; }
+header a.active { color: #fff; font-weight: bold; }
+header .user button { margin-left: 12px; }
+
+main { padding: 24px; }
+h2 { margin-top: 0; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+th { background: #eef1f5; }
+td.left { text-align: left; }
+td.num { text-align: right; }
+td input[type='number'] { width: 80px; text-align: right; }
+tr.cancelled td { color: #aaa; text-decoration: line-through; }
+
+button { padding: 6px 14px; border: none; border-radius: 4px; background: #3b7ddd; color: #fff; cursor: pointer; }
+button:disabled { background: #aab; cursor: default; }
+button.danger { background: #d9534f; }
+button.secondary { background: #888; }
+input { padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+
+.form-row { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.form-row label input { width: 300px; }
+.error { color: #d9534f; }
+
+.login { width: 320px; margin: 120px auto; padding: 24px; background: #fff; border-radius: 8px;
+         display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }

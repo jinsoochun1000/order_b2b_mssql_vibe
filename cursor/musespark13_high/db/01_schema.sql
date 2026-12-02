@@ -1,0 +1,75 @@
+-- =====================================================
+-- 인터넷주문사이트 학습용 DDL (MS-SQL)
+-- DB: DBH1
+-- 실행: SSMS에서 DBH1 선택 후 실행
+-- =====================================================
+
+-- 1) 거래처
+IF OBJECT_ID('TB_CUST', 'U') IS NULL
+CREATE TABLE TB_CUST (
+    CUST_CD  VARCHAR(20)  NOT NULL PRIMARY KEY,  -- 거래처코드
+    CUST_NM  NVARCHAR(100) NOT NULL,             -- 거래처명
+    TEL      VARCHAR(20)  NULL,
+    ADDR     NVARCHAR(200) NULL
+);
+
+-- 2) 거래처 로그인 인증
+IF OBJECT_ID('TB_CUST_AUTH', 'U') IS NULL
+CREATE TABLE TB_CUST_AUTH (
+    CUST_CD  VARCHAR(20)  NOT NULL PRIMARY KEY,
+    USER_ID  VARCHAR(50)  NOT NULL UNIQUE,       -- 로그인ID
+    USER_PW  VARCHAR(200) NOT NULL,              -- bcrypt 해시 저장
+    CONSTRAINT FK_CUST_AUTH_CUST FOREIGN KEY (CUST_CD) REFERENCES TB_CUST(CUST_CD)
+);
+
+-- 3) 상품
+IF OBJECT_ID('TB_ITEM', 'U') IS NULL
+CREATE TABLE TB_ITEM (
+    ITEM_CD  VARCHAR(20)  NOT NULL PRIMARY KEY,
+    ITEM_NM  NVARCHAR(100) NOT NULL,
+    PRICE    INT NOT NULL DEFAULT 0,
+    STOCK    INT NOT NULL DEFAULT 0
+);
+
+-- 4) 주문 헤더
+IF OBJECT_ID('TB_ORD', 'U') IS NULL
+CREATE TABLE TB_ORD (
+    ORD_NO   INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    CUST_CD  VARCHAR(20) NOT NULL,
+    ORD_DT   DATETIME NOT NULL DEFAULT GETDATE(),
+    STATUS   VARCHAR(10) NOT NULL DEFAULT 'ORD', -- ORD=주문, CANCEL=취소
+    CONSTRAINT FK_ORD_CUST FOREIGN KEY (CUST_CD) REFERENCES TB_CUST(CUST_CD)
+);
+
+-- 5) 주문 상세
+IF OBJECT_ID('TB_ORD_DTL', 'U') IS NULL
+CREATE TABLE TB_ORD_DTL (
+    ORD_NO   INT NOT NULL,
+    SEQ_NO   INT NOT NULL,
+    ITEM_CD  VARCHAR(20) NOT NULL,
+    QTY      INT NOT NULL DEFAULT 1,
+    PRICE    INT NOT NULL DEFAULT 0,  -- 주문시점 단가 스냅샷
+    PRIMARY KEY (ORD_NO, SEQ_NO),
+    CONSTRAINT FK_DTL_ORD FOREIGN KEY (ORD_NO) REFERENCES TB_ORD(ORD_NO),
+    CONSTRAINT FK_DTL_ITEM FOREIGN KEY (ITEM_CD) REFERENCES TB_ITEM(ITEM_CD)
+);
+
+-- =====================================================
+-- 학습용 샘플 데이터
+-- =====================================================
+
+-- 거래처 + 로그인 (비밀번호는 backend에서 bcrypt로 생성 권장, 여긴 예시)
+-- USER_ID: test / USER_PW: 1234 의 bcrypt는 서버 최초실행 시 자동 seed에서도 만듦
+MERGE INTO TB_CUST AS T
+USING (VALUES ('C001', N'서울상사', '02-1111-2222', N'서울시 강남구')) AS S(CUST_CD, CUST_NM, TEL, ADDR)
+ON T.CUST_CD = S.CUST_CD
+WHEN NOT MATCHED THEN INSERT (CUST_CD, CUST_NM, TEL, ADDR) VALUES (S.CUST_CD, S.CUST_NM, S.TEL, S.ADDR);
+
+MERGE INTO TB_ITEM AS T
+USING (VALUES
+  ('P001', N'노트북', 1500000, 50),
+  ('P002', N'마우스', 25000, 500),
+  ('P003', N'키보드', 80000, 200)
+) AS S(ITEM_CD, ITEM_NM, PRICE, STOCK)
+ON T.ITEM_CD = S.ITEM_CD
+WHEN NOT MATCHED THEN INSERT (ITEM_CD, ITEM_NM, PRICE, STOCK) VALUES (S.ITEM_CD, S.ITEM_NM, S.PRICE, S.STOCK);

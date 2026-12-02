@@ -1,0 +1,18 @@
+{
+  "name": "react-express-mssql-order-sample",
+  "version": "1.0.0",
+  "description": "MS-SQL 쇼핑몰 주문 내역 조회 풀스택 샘플 (React + Express.js)",
+  "scripts": {
+    "server": "npm --prefix backend run dev",
+    "client": "npm --prefix frontend run dev",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install"
+  },
+  "keywords": [
+    "react",
+    "express",
+    "mssql",
+    "database"
+  ],
+  "author": "",
+  "license": "ISC"
+}

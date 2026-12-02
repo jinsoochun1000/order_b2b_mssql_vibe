@@ -1,0 +1,8 @@
+node_modules/
+dist/
+server/.env
+*.log
+_chk.txt
+_fk.txt
+_data.txt
+_schema_meta.txt

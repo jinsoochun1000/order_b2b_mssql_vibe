@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #1c2430;
+  --muted: #5c6b7a;
+  --line: #d7dee6;
+  --accent: #0f6e6b;
+  --accent-soft: #e6f4f3;
+  --danger: #9b2c2c;
+  --danger-soft: #fdecec;
+  --stripe: #f8fafb;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
